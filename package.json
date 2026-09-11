@@ -1,0 +1,13 @@
+{
+  "name": "part2-drills",
+  "version": "1.0.0",
+  "description": "Juego para practicar el vocabulario y la gramática de Part-2.md (Unit 9 y Unit 1)",
+  "private": true,
+  "scripts": {
+    "start": "node serve.js",
+    "open": "open index.html"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
