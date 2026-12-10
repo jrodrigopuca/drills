@@ -1,0 +1,1041 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Part 3 Drills</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+  :root {
+    --bg: #F2F4F8;
+    --paper: #FFFFFF;
+    --paper-2: #E9EDF4;
+    --ink: #171C28;
+    --ink-2: #5B6478;
+    --line: #D9DEE8;
+    --accent: #2148C8;
+    --accent-soft: #E3E9FB;
+    --accent-ink: #FFFFFF;
+    --mark: #FFD54A;
+    --mark-ink: #3A2E00;
+    --good: #1E7F55;
+    --good-bg: #E3F5EB;
+    --bad: #C4372B;
+    --bad-bg: #FBE7E4;
+    --shadow: 0 1px 2px rgba(23,28,40,.06), 0 8px 24px rgba(23,28,40,.08);
+    --display: "Bricolage Grotesque", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    --body: "Atkinson Hyperlegible", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #11141B; --paper: #1A1F2B; --paper-2: #232A39; --ink: #E9EDF5; --ink-2: #9AA4B8;
+      --line: #2C3446; --accent: #8AA4FF; --accent-soft: #22304F; --accent-ink: #0E1320;
+      --mark: #E9C43A; --mark-ink: #2A2100; --good: #5AC38C; --good-bg: #17301F;
+      --bad: #F08A7E; --bad-bg: #3A1E1B;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #11141B; --paper: #1A1F2B; --paper-2: #232A39; --ink: #E9EDF5; --ink-2: #9AA4B8;
+    --line: #2C3446; --accent: #8AA4FF; --accent-soft: #22304F; --accent-ink: #0E1320;
+    --mark: #E9C43A; --mark-ink: #2A2100; --good: #5AC38C; --good-bg: #17301F;
+    --bad: #F08A7E; --bad-bg: #3A1E1B;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 8px 24px rgba(0,0,0,.35);
+    color-scheme: dark;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 17px;
+    line-height: 1.5;
+    min-height: 100vh;
+  }
+  button { font: inherit; color: inherit; cursor: pointer; }
+  button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+  h1, h2, h3 { font-family: var(--display); margin: 0; text-wrap: balance; line-height: 1.1; }
+  .app { max-width: 1040px; margin: 0 auto; padding: 28px 20px 64px; }
+  .num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+  .muted { color: var(--ink-2); }
+
+  /* Buttons */
+  .btn { border: 1.5px solid var(--line); background: var(--paper); border-radius: 10px; padding: 10px 16px; font-weight: 700; display: inline-flex; align-items: center; gap: 8px; transition: transform .08s ease, background .15s ease; }
+  .btn:hover { background: var(--paper-2); }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+  .btn.primary:hover { filter: brightness(1.08); }
+  .btn.mark { background: var(--mark); color: var(--mark-ink); border-color: var(--mark); }
+  .btn.ghost { background: transparent; border-color: transparent; color: var(--ink-2); }
+  .btn.ghost:hover { background: var(--paper-2); color: var(--ink); }
+  .btn:disabled { opacity: .45; cursor: not-allowed; }
+  .btn.sm { padding: 7px 12px; font-size: 15px; }
+
+  /* Header */
+  .top { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+  .brand h1 { font-size: 44px; font-weight: 800; letter-spacing: -.02em; }
+  .brand h1 span { color: var(--accent); }
+  .brand p { margin: 6px 0 0; color: var(--ink-2); }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 28px; }
+  .stat { background: var(--paper); border: 1.5px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .stat .v { font-family: var(--mono); font-size: 26px; font-weight: 700; line-height: 1; margin-top: 6px; }
+  .stat .v small { font-size: 13px; color: var(--ink-2); font-weight: 500; margin-left: 4px; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 36px; }
+
+  .unit { margin-bottom: 36px; }
+  .unit-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 14px; border-bottom: 2px solid var(--ink); padding-bottom: 8px; }
+  .unit-head h2 { font-size: 26px; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 14px; }
+  .topic { background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; padding: 16px 18px 14px; display: grid; gap: 10px; position: relative; }
+  .topic .tag { position: absolute; top: -10px; left: 16px; background: var(--paper-2); border: 1.5px solid var(--line); border-radius: 999px; padding: 1px 10px; font-size: 12px; font-family: var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+  .topic.grammar .tag { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .topic h3 { font-size: 20px; font-weight: 700; margin-top: 4px; }
+  .topic .meta { display: flex; justify-content: space-between; font-size: 14px; color: var(--ink-2); }
+  .bar { height: 8px; background: var(--paper-2); border-radius: 999px; overflow: hidden; }
+  .bar i { display: block; height: 100%; background: var(--mark); border-radius: 999px; transition: width .4s ease; }
+  .topic .row { display: flex; gap: 8px; }
+
+  /* Session */
+  .session { max-width: 680px; margin: 0 auto; }
+  .session-top { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+  .session-top .progress { flex: 1; }
+  .session-top .count { font-family: var(--mono); font-size: 14px; color: var(--ink-2); white-space: nowrap; }
+  .card { background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 26px 28px; box-shadow: var(--shadow); }
+  .card .prompt { color: var(--ink-2); font-size: 15px; margin-bottom: 8px; }
+  .card .big { font-family: var(--display); font-size: 28px; font-weight: 700; line-height: 1.25; margin-bottom: 20px; }
+  .card .big em { font-style: normal; color: var(--accent); border-bottom: 3px solid var(--mark); }
+  .card .big .gap { display: inline-block; min-width: 3.5em; border-bottom: 3px solid var(--accent); vertical-align: baseline; }
+  .options { display: grid; gap: 10px; }
+  .opt { text-align: left; border: 1.5px solid var(--line); background: var(--paper); border-radius: 12px; padding: 12px 14px; display: flex; gap: 12px; align-items: center; transition: background .12s ease, border-color .12s ease; }
+  .opt:hover:not(:disabled) { background: var(--paper-2); border-color: var(--ink-2); }
+  .opt .k { font-family: var(--mono); font-size: 12px; color: var(--ink-2); border: 1px solid var(--line); border-radius: 6px; padding: 2px 6px; flex-shrink: 0; }
+  .opt.good { background: var(--good-bg); border-color: var(--good); }
+  .opt.bad { background: var(--bad-bg); border-color: var(--bad); }
+  .opt:disabled { cursor: default; }
+  .typed { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+  .typed .stem { font-family: var(--display); font-weight: 700; font-size: 19px; color: var(--accent); background: var(--accent-soft); border-radius: 10px; padding: 8px 12px; }
+  .typed.with-stem input { flex: 1 1 240px; }
+  .keyword { display: flex; align-items: center; gap: 10px; margin: -6px 0 14px; }
+  .key { font-family: var(--mono); font-weight: 700; letter-spacing: .1em; background: var(--mark); color: var(--mark-ink); border-radius: 8px; padding: 4px 10px; }
+  .typed.cam { display: block; }
+  .typed.cam .pre, .typed.cam .post { font-family: var(--display); font-weight: 700; font-size: 20px; line-height: 1.6; }
+  .typed.cam input { display: inline-block; width: min(100%, 22ch); margin: 4px 8px; font-size: 18px; padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--accent); background: var(--paper); color: var(--ink); vertical-align: baseline; }
+  .typed.cam button { display: block; margin-top: 12px; }
+  .hint.warn { color: var(--bad); letter-spacing: 0; font-family: var(--body); font-weight: 700; }
+  .typed input { flex: 1; font: inherit; font-size: 18px; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--paper); color: var(--ink); min-width: 0; }
+  .hint { margin-top: 10px; font-family: var(--mono); font-size: 15px; color: var(--ink-2); letter-spacing: .08em; min-height: 1.4em; }
+  .helper { display: flex; gap: 8px; margin-top: 12px; }
+
+  .feedback { margin-top: 18px; border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; border: 1.5px solid; }
+  .feedback.good { background: var(--good-bg); border-color: var(--good); }
+  .feedback.bad { background: var(--bad-bg); border-color: var(--bad); }
+  .feedback .title { font-family: var(--display); font-weight: 800; font-size: 18px; }
+  .feedback.good .title { color: var(--good); }
+  .feedback.bad .title { color: var(--bad); }
+  .feedback .next { justify-self: end; margin-top: 6px; }
+  .feedback .forms { margin: 2px 0 4px; padding-left: 18px; display: grid; gap: 2px; }
+  .feedback .forms b { color: var(--ink); }
+
+  /* Matching */
+  .match { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .match .col { display: grid; gap: 10px; align-content: start; }
+  .tile { border: 1.5px solid var(--line); background: var(--paper); border-radius: 12px; padding: 12px; min-height: 52px; text-align: left; transition: background .12s ease; }
+  .tile:hover:not(:disabled) { background: var(--paper-2); }
+  .tile.sel { border-color: var(--accent); background: var(--accent-soft); }
+  .tile.done { background: var(--good-bg); border-color: var(--good); color: var(--ink-2); }
+  .tile.shake { animation: shake .3s ease; border-color: var(--bad); }
+  @keyframes shake { 0%,100% { transform: translateX(0);} 25% { transform: translateX(-5px);} 75% { transform: translateX(5px);} }
+  .match-foot { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; }
+
+  /* Flashcards */
+  .flash { perspective: 1200px; margin: 16px 0; }
+  .flash .inner { position: relative; min-height: 260px; transition: transform .45s ease; transform-style: preserve-3d; cursor: pointer; }
+  .flash.flipped .inner { transform: rotateY(180deg); }
+  .face { position: absolute; inset: 0; backface-visibility: hidden; background: var(--paper); border: 1.5px solid var(--line); border-radius: 16px; padding: 28px; display: grid; align-content: center; gap: 12px; box-shadow: var(--shadow);
+    background-image: repeating-linear-gradient(transparent 0 31px, var(--line) 31px 32px); }
+  .face.back { transform: rotateY(180deg); background-image: none; background: var(--accent-soft); }
+  .face .term { font-family: var(--display); font-size: 30px; font-weight: 700; }
+  .face .def { font-size: 18px; }
+  .face .ex { font-style: italic; color: var(--ink-2); }
+  .face .ex b { font-style: normal; color: var(--accent); }
+  .flash-nav { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+  /* Result */
+  .result { text-align: center; display: grid; gap: 18px; }
+  .result h2 { font-size: 40px; font-weight: 800; }
+  .result .score { font-family: var(--mono); font-size: 64px; font-weight: 700; line-height: 1; color: var(--accent); }
+  .result .score small { font-size: 22px; color: var(--ink-2); }
+  .missed { text-align: left; display: grid; gap: 8px; margin-top: 8px; }
+  .missed li { background: var(--paper-2); border-radius: 10px; padding: 10px 12px; list-style: none; }
+  .missed li b { color: var(--good); }
+  .result .row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+  .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 10px 16px; border-radius: 999px; font-weight: 700; box-shadow: var(--shadow); opacity: 0; transition: opacity .2s; pointer-events: none; }
+  .toast.show { opacity: 1; }
+
+  @media (max-width: 720px) {
+    body { font-size: 16px; }
+    .brand h1 { font-size: 34px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .card { padding: 20px; }
+    .card .big { font-size: 23px; }
+    .match { gap: 8px; }
+    .tile { padding: 10px; font-size: 15px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="app" id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =========================================================
+   CONTENIDO — modelado desde Part 3.md
+   ========================================================= */
+const NT = ['Past simple', 'Past continuous', 'Past perfect simple', 'Past perfect continuous'];
+const FP = {
+  goingTo: 'was / were going to',
+  would: 'would + infinitive',
+  ing: 'was / were + -ing',
+  to: 'was / were to',
+  about: 'was / were about to',
+  bound: 'was / were bound to',
+  due: 'was / were due to',
+  wouldBe: 'would be + -ing',
+  wouldHave: 'would have + past participle',
+  wouldHaveBeen: 'would have been + -ing',
+};
+const FP_USE = {
+  [FP.goingTo]: 'planes, intenciones o predicciones hechas en el pasado',
+  [FP.would]: 'hechos posteriores o predicciones, sin un plan definido',
+  [FP.ing]: 'arreglos que ya estaban acordados (arrangements)',
+  [FP.to]: 'eventos que ocurrieron después o que se esperaba que ocurrieran (registro formal)',
+  [FP.about]: 'futuro muy inmediato o evento interrumpido',
+  [FP.bound]: 'algo que seguramente iba a pasar (likely)',
+  [FP.due]: 'algo que estaba programado (scheduled)',
+  [FP.wouldBe]: 'plan o evento en progreso en un momento futuro',
+  [FP.wouldHave]: 'evento que estaría completado en un momento futuro',
+  [FP.wouldHaveBeen]: 'acción que continuaría hasta un momento futuro',
+};
+const WOULD = {
+  fip: 'Future in the past',
+  rep: 'Repeated past action',
+  req: 'Offer or request',
+  ref: 'Refusal in the past',
+  cond: 'Conditional',
+  rs: 'Reported speech',
+};
+const BOTH = 'would o used to (las dos)';
+const ONLY_USED = 'solo used to';
+
+/* Tema de frases o palabras con oración de ejemplo.
+   Ítem: p (expresión), es (significado), ex (oración con ___), f (forma que va en el hueco, si no es p),
+   alt (otras respuestas válidas al escribir), x (expresiones que también encajarían: no se usan como distractores). */
+const phraseTopic = o => ({
+  ...o,
+  cards: t => t.items.map(i => ({ front: i.p, def: i.es, ex: exFill(i) })),
+  gens: (t, it) => {
+    const others = t.items.filter(i => i !== it && !(it.x || []).includes(i.p));
+    const explain = `<b>${it.p}</b> — ${it.es}<br><i>${exFill(it)}</i>`;
+    return [
+      () => mc(`¿Qué significa <b>${it.p}</b>?`, ``, it.es, distract(others.map(i => i.es), [it.es], 3), explain),
+      () => mc(o.ask || `¿Qué expresión completa la oración?`, gapify(it.ex), it.p, distract(others.map(i => i.p), [it.p], 3), explain),
+      () => typed(`Completá la oración`, gapify(it.ex), uniq([it.f || it.p, ...(it.alt || [])]), it.es, explain),
+      ...(o.extra ? o.extra(t, it) : []),
+    ];
+  },
+  match: t => t.items.map(i => [i.p, i.es]),
+});
+
+const TOPICS = [
+  /* ---------------- UNIT 2 ---------------- */
+  phraseTopic({
+    id: 'behaviour', unit: 2, title: 'Behaviour (idioms)', kind: 'vocab',
+    items: [
+      { p: 'go against the grain', es: 'ir en contra de la corriente, ser contrario a los principios o hábitos de alguien', ex: 'His decision to quit a stable job ___ for his conservative family.', f: 'goes against the grain', x: ['buck the trend'] },
+      { p: 'buck the trend', es: 'romper la tendencia, ir en contra de lo que hace la mayoría', ex: 'The small business ___ by hiring new staff despite the economic downturn.', f: 'bucks the trend', x: ['go against the grain', 'take the initiative', 'step up to the mark'] },
+      { p: 'step up to the mark', es: 'estar a la altura de las circunstancias, dar un paso al frente', ex: 'When the team leader got sick, Sarah ___ and took charge of the project.', f: 'stepped up to the mark', x: ['take the initiative'] },
+      { p: 'spur (someone) into action', es: 'impulsar (a alguien) a actuar', ex: '___ by the sudden increase in sales, the company raised its production.', f: 'Spurred into action' },
+      { p: 'take the initiative', es: 'tomar la iniciativa', ex: 'Nobody was organising anything, so she ___ and set up a fundraiser for the local shelter.', f: 'took the initiative', x: ['step up to the mark'] },
+      { p: 'turn a blind eye', es: 'hacer la vista gorda, ignorar algo intencionalmente', ex: 'The manager decided to ___ to minor lateness during the busy season.' },
+      { p: 'follow someone\'s lead', es: 'seguir el ejemplo de alguien, seguir sus pasos', ex: 'If we ___, we can streamline our workflow significantly.', f: 'follow their lead', x: ['toe the line'] },
+      { p: 'toe the line', es: 'acatar las reglas, seguir la línea establecida', ex: 'All employees are expected to ___ regarding company policy.', x: ['follow someone\'s lead', 'bow to pressure'] },
+      { p: 'bow to pressure', es: 'ceder ante la presión', ex: 'The committee refused to ___ from external stakeholders.', x: ['toe the line'] },
+    ],
+  }),
+  phraseTopic({
+    id: 'reactions', unit: 2, title: 'Reactions (adjectives)', kind: 'vocab', ask: '¿Qué adjetivo completa la oración?',
+    items: [
+      { p: 'dazed', es: 'aturdido, atontado (por ejemplo, tras un golpe o accidente)', ex: 'He was ___ after the sudden collision on the field.', alt: ['disoriented'], x: ['disoriented', 'bewildered'] },
+      { p: 'distraught', es: 'consternado, desesperado', ex: 'She was ___ when she realized her pet was missing.', x: ['overwhelmed', 'bewildered'] },
+      { p: 'unfazed', es: 'impertérrito, inmutable', ex: 'He remained ___ by the unexpected criticism.' },
+      { p: 'bewildered', es: 'desconcertado, perplejo (sin entender qué pasa)', ex: 'They were ___ by the complex instructions.', alt: ['baffled'], x: ['baffled', 'overwhelmed'] },
+      { p: 'overjoyed', es: 'eufórico, encantado de la vida', ex: 'We were ___ to hear the good news.' },
+      { p: 'disoriented', es: 'desorientado', ex: 'She felt ___ when waking up in a strange place.', alt: ['dazed', 'disorientated'], x: ['dazed', 'bewildered'] },
+      { p: 'resentful', es: 'resentido, rencoroso', ex: 'He felt ___ about being passed over for promotion.', x: ['distraught'] },
+      { p: 'baffled', es: 'confundido, perplejo (no encuentra explicación)', ex: 'The scientists were ___ by the strange result.', alt: ['bewildered'], x: ['bewildered'] },
+      { p: 'overwhelmed', es: 'abrumado, agobiado', ex: 'She felt ___ by all the messages of support.', x: ['overjoyed'] },
+    ],
+  }),
+  {
+    id: 'narrative', unit: 2, title: 'Narrative tenses', kind: 'grammar',
+    items: [
+      { s: 'She looked at him, ___ her gun and fired three times.', a: 'raised', o: ['was raising', 'had raised', 'had been raising'], t: NT[0], u: 'Secuencia de acciones completadas' },
+      { s: 'When I was a child, we ___ to the same beach every summer.', a: 'went', o: ['were going', 'had gone', 'had been going'], t: NT[0], u: 'Hábitos pasados' },
+      { s: 'The people in the bar ___ quietly when the gun went off.', a: 'were talking', o: ['talked', 'had talked', 'are talking'], t: NT[1], u: 'Acción en progreso interrumpida por otra más corta' },
+      { s: 'This time yesterday, she ___ on a beach in Brazil.', a: 'was lying', o: ['lay', 'had lain', 'has been lying'], t: NT[1], u: 'Acción en progreso en un momento específico del pasado' },
+      { s: 'I ___ home when I realised I had left my keys at work.', a: 'was walking', o: ['walked', 'had walked', 'have walked'], t: NT[1], u: 'Descripción de fondo de la historia' },
+      { s: 'By the time the police arrived at the scene of the crime, the gunman ___.', a: 'had already left', o: ['already left', 'was already leaving', 'has already left'], t: NT[2], u: 'Acción anterior a otra acción pasada' },
+      { s: 'I was walking home when I realised I ___ my keys at work.', a: 'had left', o: ['left', 'was leaving', 'have left'], t: NT[2], u: 'Acción anterior a otra acción pasada' },
+      { s: 'He finally stood in front of her. He ___ for this moment all his life.', a: 'had been waiting', o: ['was waiting', 'is waiting', 'would wait'], t: NT[3], u: 'Actividad en curso que lleva a un evento pasado' },
+      { s: 'I ___ for my keys for an hour when my friend finally called.', a: 'had been looking', o: ['was looking', 'looked', 'have been looking'], t: NT[3], u: 'Actividad en curso que lleva a un evento pasado' },
+    ],
+    cards: t => NT.map(tense => {
+      const rows = t.items.filter(i => i.t === tense);
+      return { front: tense, def: uniq(rows.map(r => r.u)).map(u => `• ${u}`).join('<br>'), ex: rows.map(r => fill(r.s, r.a, true)).join('<br>') };
+    }),
+    gens: (t, it) => [
+      () => mc(`Completá la oración`, gapify(it.s), it.a, it.o, `<b>${it.t}</b> — ${it.u}`),
+      () => typed(`Completá la oración`, gapify(it.s), [it.a], it.t, `<b>${it.t}</b> — ${it.u}`),
+      () => mc(`¿Qué tiempo verbal es la parte resaltada?`, `<em>${fill(esc(it.s), it.a, true)}</em>`, it.t, distract(NT, [it.t], 3), `<b>${it.t}</b> — ${it.u}`),
+    ],
+  },
+  {
+    id: 'futpast', unit: 2, title: 'Future in the past', kind: 'grammar',
+    items: [
+      { s: 'I ___ find him, however long it took. That was my plan.', a: 'was going to', o: ['was due to', 'would have', 'was about'], f: FP.goingTo },
+      { s: 'He ___ call her, but he changed his mind at the last moment.', a: 'was going to', o: ['would', 'was to have', 'would be'], f: FP.goingTo },
+      { s: 'A week later, she ___ finally catch the criminal.', a: 'would', o: ['was', 'would have', 'was about'], f: FP.would },
+      { s: 'They had decided that they ___ in town later that day.', a: 'were meeting', o: ['met', 'had met', 'would have met'], f: FP.ing },
+      { s: 'She ___ search for him relentlessly for the next ten years.', a: 'was to', o: ['was about', 'was due', 'was bound'], f: FP.to },
+      { s: 'He ___ leave the bar when he turned and saw her.', a: 'was about to', o: ['would', 'would have', 'had been to'], f: FP.about },
+      { s: 'I waited a bit longer, as she ___ arrive any minute.', a: 'was bound to', o: ['was about', 'would be', 'were to'], f: FP.bound },
+      { s: 'According to the timetable, the train ___ leave at 6.15.', a: 'was due to', o: ['was bound to', 'would have', 'was about'], f: FP.due },
+      { s: 'Within a few days she ___ for good.', a: 'would be leaving', o: ['would have been left', 'was to leaving', 'had been leaving'], f: FP.wouldBe },
+      { s: 'By the following week I ___ the killer, I was sure of it.', a: 'would have found', o: ['would be finding', 'was finding', 'had been finding'], f: FP.wouldHave },
+      { s: 'I thought that by Christmas we ___ for the gunman for six months.', a: 'would have been searching', o: ['would be searching', 'were searching', 'would search'], f: FP.wouldHaveBeen },
+    ],
+    cards: t => Object.values(FP).map(form => ({
+      front: form, def: FP_USE[form], ex: t.items.filter(i => i.f === form).map(r => fill(r.s, r.a, true)).join('<br>'),
+    })),
+    gens: (t, it) => [
+      () => mc(`Completá la oración`, gapify(it.s), it.a, it.o, `<b>${it.f}</b> — ${FP_USE[it.f]}`),
+      () => mc(`¿Qué estructura se usa para…?`, FP_USE[it.f], it.f, distract(Object.values(FP), [it.f], 3), `<b>${it.f}</b> — ${fill(esc(it.s), it.a)}`),
+      () => mc(`¿Qué expresa la parte resaltada?`, `<em>${fill(esc(it.s), it.a, true)}</em>`, FP_USE[it.f], distract(Object.values(FP_USE), [FP_USE[it.f]], 3), `<b>${it.f}</b> — ${FP_USE[it.f]}`),
+    ],
+  },
+  {
+    id: 'would', unit: 2, title: 'Uses of would', kind: 'grammar',
+    items: [
+      { s: 'After leaving school she would join the police force.', u: WOULD.fip, n: 'Evento futuro visto desde el pasado, sin plan definido (alternativa a was going to).', x: [WOULD.rs] },
+      { s: 'Little did he know that he would never see her again.', u: WOULD.fip, n: 'Evento futuro visto desde el pasado.', x: [WOULD.rs] },
+      { s: 'They would often talk about the days they spent fighting crime in New York.', u: WOULD.rep, n: 'Acción repetida en el pasado (alternativa a used to, no sirve para estados).' },
+      { s: 'Every summer, my grandmother would make lemonade for us.', u: WOULD.rep, n: 'Acción repetida en el pasado (alternativa a used to).' },
+      { s: 'Would you pass me the suspect\'s file, please?', u: WOULD.req, n: 'Pedido: would es más cortés que will.' },
+      { s: 'Would you like me to carry that bag for you?', u: WOULD.req, n: 'Ofrecimiento: would es más cortés que will.' },
+      { s: 'The suspect would not cooperate with the police.', u: WOULD.ref, n: 'Negativa en una ocasión pasada (= refused to).' },
+      { s: 'My car wouldn\'t start this morning.', u: WOULD.ref, n: 'Negativa en el pasado: también con objetos que "se niegan" a funcionar.' },
+      { s: 'If I were an actor, I would love to play a detective.', u: WOULD.cond, n: 'Segundo condicional: situación hipotética.' },
+      { s: 'Had I become a police officer, I would\'ve hated seeing all the people in trouble.', u: WOULD.cond, n: 'Tercer condicional (con inversión: Had I… = If I had…).' },
+      { s: 'He swore he would find her killer, no matter what.', u: WOULD.rs, n: 'Reported speech: would es el pasado de will ("I will find her killer").', x: [WOULD.fip] },
+      { s: 'She told me she would call back later.', u: WOULD.rs, n: 'Reported speech: would es el pasado de will ("I will call back later").', x: [WOULD.fip] },
+      { q: 'Every summer, my grandmother ___ make lemonade for us.', a: BOTH, n: 'Acción repetida: valen would y used to.' },
+      { q: 'On Sundays, they ___ often visit us in New York.', a: BOTH, n: 'Acción repetida: valen would y used to.' },
+      { q: 'When we were kids, we ___ play in the street until dark.', a: BOTH, n: 'Acción repetida: valen would y used to.' },
+      { q: 'She ___ be very kind to everyone.', a: ONLY_USED, n: 'Es un estado: would no sirve para estados pasados.' },
+      { q: 'They ___ live in New York.', a: ONLY_USED, n: 'Es un estado (live): would no sirve para estados pasados.' },
+      { q: 'I ___ have long hair when I was a student.', a: ONLY_USED, n: 'Es un estado (have = poseer): would no sirve para estados pasados.' },
+      { q: 'He ___ believe in ghosts.', a: ONLY_USED, n: 'Es un estado (believe): would no sirve para estados pasados.' },
+    ],
+    cards: t => [
+      ...Object.values(WOULD).map(u => {
+        const rows = t.items.filter(i => i.u === u);
+        return { front: u, def: rows[0].n, ex: rows.map(r => esc(r.s).replace(/\b(would(n't)?( not)?('ve)?)\b/i, '<b>$1</b>')).join('<br>') };
+      }),
+      { front: 'would vs. used to', def: 'Acciones repetidas: would o used to.<br>Estados pasados: solo used to.', ex: 'Every summer, my grandmother <b>would</b> make lemonade.<br>She <b>used to</b> be very kind. (✗ She would be very kind)' },
+    ],
+    gens: (t, it) => it.q
+      ? [() => mc(`¿Qué se puede usar en el hueco?`, gapify(it.q), it.a, [it.a === BOTH ? ONLY_USED : BOTH], it.n)]
+      : [() => mc(`¿Qué uso de <b>would</b> es?`, `<em>${esc(it.s)}</em>`, it.u, distract(Object.values(WOULD), [it.u, ...(it.x || [])], 3), `<b>${it.u}</b> — ${it.n}`)],
+  },
+  phraseTopic({
+    id: 'miscarriages', unit: 2, title: 'Miscarriages of justice', kind: 'vocab',
+    items: [
+      { p: 'breach of client confidentiality', es: 'violación de la confidencialidad del cliente', ex: 'The lawyer was fired for a ___.' },
+      { p: 'concealing or withholding evidence', es: 'ocultar o retener pruebas', ex: 'The detective was accused of ___ from the defence.', f: 'withholding evidence', alt: ['concealing evidence', 'concealing or withholding evidence'] },
+      { p: 'eyewitness misidentification', es: 'identificación errónea por parte de un testigo', ex: '___ led to an innocent man being jailed: the witness picked the wrong person.', f: 'Eyewitness misidentification' },
+      { p: 'false confessions', es: 'confesiones falsas', ex: 'Under pressure, some suspects make ___.' },
+      { p: 'faulty forensic test', es: 'prueba forense defectuosa', ex: 'A ___ linked him wrongly to the crime scene.' },
+      { p: 'inexpert lawyers', es: 'abogados inexpertos', ex: '___ failed to question the key witness properly.', f: 'Inexpert lawyers' },
+      { p: 'jury tampering', es: 'manipulación o soborno del jurado', ex: 'The trial was stopped because of suspected ___.' },
+    ],
+  }),
+  {
+    id: 'suffixes', unit: 2, title: 'Verb and noun suffixes', kind: 'vocab',
+    items: [
+      { v: 'defend', n: ['defendant', 'defence'], es: 'defender → acusado / defensa', s: 'His lawyer defended him well, but the ___ was found guilty.', sa: ['defendant'], w: ['defendment', 'defension', 'defendance'], alt: ['defense'] },
+      { v: 'testify', n: ['testimony'], es: 'testificar → testimonio', s: 'She agreed to testify, and her ___ was crucial.', sa: ['testimony'], w: ['testification', 'testiment', 'testifiance'] },
+      { v: 'indict', n: ['indictment'], es: 'acusar formalmente → acusación formal', s: 'He was indicted for fraud. The ___ listed ten crimes.', sa: ['indictment'], w: ['indiction', 'indictation', 'indictance'] },
+      { v: 'plead', n: ['plea'], es: 'declararse (culpable o inocente) → declaración', s: 'She pleaded guilty. Her ___ surprised the court.', sa: ['plea'], w: ['pleadment', 'pleadance', 'pleation'] },
+      { v: 'penalize', n: ['penalty'], es: 'sancionar → pena, sanción', s: 'Players who cheat are penalized. The ___ is a three-match ban.', sa: ['penalty'], w: ['penalment', 'penalizement', 'penalcy'], valt: ['penalise'] },
+      { v: 'prosecute', n: ['prosecution', 'prosecutor'], es: 'procesar → acusación (fiscalía) / fiscal', s: 'Shoplifters will be prosecuted. The ___ asked for a fine.', sa: ['prosecutor', 'prosecution'], w: ['prosecutement', 'prosecutance', 'prosecutal'] },
+      { v: 'acquit', n: ['acquittal'], es: 'absolver → absolución', s: 'The jury acquitted him. The ___ surprised everyone.', sa: ['acquittal'], w: ['acquition', 'acquitation', 'acquitency'] },
+      { v: 'convict', n: ['conviction'], es: 'condenar → condena', s: 'He was convicted of theft. It was his second ___.', sa: ['conviction'], w: ['convictment', 'convictance', 'convictation'] },
+    ],
+    cards: t => t.items.map(i => ({ front: i.v, def: `Sustantivo: <b>${i.n.join(' / ')}</b><br>${i.es}`, ex: fill(i.s, i.sa[0], true) })),
+    gens: (t, it) => {
+      const explain = `<b>${it.v}</b> → <b>${it.n.join(' / ')}</b> (${it.es})`;
+      return [
+        () => typed(`Escribí el <b>sustantivo</b>`, `${it.v} → <span class="gap"></span>`, [...it.n, ...(it.alt || [])], it.es, explain),
+        () => typed(`Escribí el <b>verbo</b>`, `${it.n[0]} → <span class="gap"></span>`, [it.v, ...(it.valt || [])], it.es, explain),
+        () => typed(`Completá con el sustantivo`, gapify(it.s), it.sa, it.es, explain),
+        () => mc(`¿Cuál es el sustantivo de <b>${it.v}</b>?`, ``, it.n[0], it.w, explain),
+      ];
+    },
+    match: t => t.items.map(i => [i.v, i.n[0]]),
+  },
+  {
+    id: 'crimeprep', unit: 2, title: 'Crime: verb + preposition', kind: 'vocab',
+    items: [
+      { p: 'implicated in', es: 'implicado en', s: 'Two police officers were implicated ___ the scandal.', a: 'in', o: ['of', 'for', 'on'] },
+      { p: 'detained for', es: 'detenido por', s: 'He was detained ___ questioning after the robbery.', a: 'for', o: ['of', 'in', 'on'] },
+      { p: 'convicted of', es: 'condenado por', s: 'She was convicted ___ fraud and sentenced to three years.', a: 'of', o: ['for', 'in', 'on'] },
+      { p: 'exonerated of', es: 'exonerado de', s: 'After 20 years in prison, he was exonerated ___ the murder.', a: 'of', o: ['in', 'on', 'for'] },
+      { p: 'remain in custody', es: 'permanecer en prisión preventiva', s: 'The suspect will remain ___ custody until the trial.', a: 'in', o: ['on', 'at', 'to'] },
+      { p: 'released on bail', es: 'puesto en libertad bajo fianza', s: 'The businessman was released ___ bail of $50,000.', a: 'on', o: ['in', 'at', 'with'] },
+    ],
+    cards: t => t.items.map(i => ({ front: i.p, def: i.es, ex: fill(i.s, i.a, true) })),
+    gens: (t, it) => {
+      const explain = `<b>${it.p}</b> — ${it.es}`;
+      return [
+        () => mc(`Elegí la preposición`, gapify(it.s), it.a, it.o, explain),
+        () => typed(`Escribí la preposición`, gapify(it.s), [it.a], it.es, explain),
+        () => mc(`¿Cómo se dice en inglés?`, it.es, it.p, distract(t.items.map(i => i.p), [it.p], 3), explain),
+      ];
+    },
+    match: t => t.items.map(i => [i.p, i.es]),
+  },
+
+  /* ---------------- UNIT 5 ---------------- */
+  phraseTopic({
+    id: 'compadj', unit: 5, title: 'Compound adjectives', kind: 'vocab', ask: '¿Qué adjetivo completa la oración?',
+    items: [
+      { p: 'love-struck', es: 'flechado por el amor', ex: 'The ___ teenager wrote poems for her every day.' },
+      { p: 'long-lasting', es: 'duradero (relationship, marriage)', ex: 'They have a ___ marriage of over 40 years.' },
+      { p: 'clear-cut', es: 'claro, sin ambigüedad, tajante (answer, difference, evidence)', ex: 'There is no ___ answer to this problem.' },
+      { p: 'widely held', es: 'muy extendido, que mucha gente comparte (belief, expectation, view)', ex: 'It is a ___ belief that money brings happiness.', alt: ['widely-held'], x: ['long-lasting'] },
+      { p: 'mass-produced', es: 'producido en masa, industrial', ex: '___ furniture is cheaper but less durable.', f: 'Mass-produced' },
+      { p: 'eye-catching', es: 'que llama la atención visualmente (design, image, poster)', ex: 'The company designed an ___ poster for the event.', x: ['much-copied'] },
+      { p: 'much-copied', es: 'muy copiado, imitado por muchos (gesture, idea, logo)', ex: 'His ___ logo became famous all over the world.', x: ['eye-catching'] },
+      { p: 'feel-good', es: 'que te hace sentir bien, optimista (film, story, factor)', ex: 'It\'s a ___ film that will make you smile.' },
+    ],
+    extra: (t, it) => {
+      const half = p => p.match(/^(.*)([- ])(.*)$/);
+      const [, a, sep, b] = half(it.p);
+      return [() => mc(`Completá el compound adjective`, `${a}${sep}<span class="gap"></span>`, b, distract(t.items.map(i => half(i.p)[3]), [b], 3), `<b>${it.p}</b> — ${it.es}`)];
+    },
+  }),
+  phraseTopic({
+    id: 'hearthead', unit: 5, title: 'Phrases with heart and head', kind: 'vocab',
+    items: [
+      { p: 'wear your heart on your sleeve', es: 'mostrar abiertamente los sentimientos', ex: 'Tom ___ – you always know when he\'s upset.', f: 'wears his heart on his sleeve' },
+      { p: 'have a change of heart', es: 'cambiar de opinión', ex: 'She was going to sell the house, but she ___.', f: 'had a change of heart' },
+      { p: 'take it to heart', es: 'tomarse (algo) a pecho', ex: 'He was just tired when he said that, so don\'t ___.' },
+      { p: 'not have the heart to', es: 'no tener valor para (por no herir a alguien)', ex: 'I ___ tell her the cake was awful.', f: 'didn\'t have the heart to', alt: ['did not have the heart to'] },
+      { p: 'use your head', es: 'usar la cabeza, pensar', ex: '___! Don\'t leave your keys in the car.', f: 'Use your head' },
+      { p: 'level-headed', es: 'sensato, juicioso', ex: 'We need a ___ person to deal with the crisis.', alt: ['levelheaded'] },
+      { p: 'keep your head', es: 'mantener la cabeza fría', ex: 'The pilot ___ and landed the plane safely.', f: 'kept his head', x: ['use your head'] },
+      { p: 'have an old head on young shoulders', es: 'ser maduro para su edad', ex: 'At only fifteen, she ___.', f: 'has an old head on young shoulders' },
+    ],
+  }),
+  {
+    id: 'if', unit: 5, title: 'Uses of if', kind: 'grammar',
+    items: [
+      { s: '___ it rains, we\'ll go for a walk. Nothing will stop us.', a: 'Even if', o: ['Only if', 'If only', 'As if'], u: 'incluso si: el resultado no cambia' },
+      { s: 'I wouldn\'t lend him money ___ he begged me.', a: 'even if', o: ['only if', 'if only', 'as if'], u: 'incluso si: el resultado no cambia' },
+      { s: 'You can go out ___ you finish your homework first. That\'s the one condition.', a: 'only if', o: ['even if', 'if only', 'as if'], u: 'solo si: es la única condición' },
+      { s: '___ you study will you pass.', a: 'Only if', o: ['Even if', 'If only', 'If and when'], u: 'solo si: al inicio de la oración pide inversión (will you pass)' },
+      { s: '___ I had more time! I\'d love to travel.', a: 'If only', o: ['Even if', 'Only if', 'If and when'], u: 'ojalá (= I wish)' },
+      { s: '___ I\'d listened to her advice! Now it\'s too late.', a: 'If only', o: ['Even if', 'Only if', 'If not'], u: 'ojalá (= I wish): lamento sobre el pasado' },
+      { s: 'Try to arrive early; ___, call me.', a: 'if not', o: ['if only', 'even if', 'as if'], u: 'si no, de lo contrario: da una alternativa' },
+      { s: 'Are you coming to the party? ___, please let me know.', a: 'If not', o: ['If only', 'Even if', 'As if'], u: 'si no, de lo contrario: da una alternativa' },
+      { s: '___ he calls, I\'ll let you know, but I\'m not sure he will.', a: 'If and when', o: ['If only', 'As if', 'If not'], u: 'si llega a ocurrir y cuando ocurra: no es seguro' },
+      { s: 'We\'ll deal with that problem ___ it arises.', a: 'if and when', o: ['if only', 'as if', 'if not'], u: 'si llega a ocurrir y cuando ocurra: no es seguro' },
+      { s: 'He behaves ___ he owned the place.', a: 'as if', alt: ['as though'], o: ['even if', 'only if', 'if only'], u: 'como si' },
+      { s: 'She looked at me ___ I were crazy.', a: 'as though', alt: ['as if'], o: ['even if', 'if only', 'only if'], u: 'como si (as though = as if)' },
+      { s: '___ it was expensive, I bought it.', a: 'Even though', o: ['Even if'], u: 'even though = hecho real (era caro); even if = hipotético' },
+      { s: 'I wouldn\'t go back there ___ you paid me.', a: 'even if', o: ['even though'], u: 'even if = hipotético (no me pagaste); even though = hecho real' },
+    ],
+    cards: () => [
+      { front: 'even if', def: 'Incluso si, aunque: el resultado no cambia.', ex: '<b>Even if</b> it rains, we\'ll go for a walk.<br>≠ <b>Even though</b> it was expensive, I bought it. (hecho real)' },
+      { front: 'only if', def: 'Solo si: única condición. Al inicio de la oración pide inversión.', ex: 'You can go out <b>only if</b> you finish your homework.<br><b>Only if</b> you study <b>will you</b> pass.' },
+      { front: 'if only', def: 'Ojalá (= I wish).', ex: '<b>If only</b> I had more time!' },
+      { front: 'if not', def: 'Si no, de lo contrario: para dar consejos o alternativas.', ex: 'Try to arrive early; <b>if not</b>, call me.' },
+      { front: 'if and when', def: 'Si llega a ocurrir y cuando ocurra: no es seguro.', ex: '<b>If and when</b> he calls, I\'ll let you know.' },
+      { front: 'as if / as though', def: 'Como si.', ex: 'He behaves <b>as if</b> he owned the place.' },
+    ],
+    gens: (t, it) => {
+      const explain = `<b>${it.a}</b> — ${it.u}<br><i>${fill(esc(it.s), it.a, true)}</i>`;
+      return [
+        () => mc(`Completá la oración`, gapify(it.s), it.a, it.o, explain),
+        () => typed(`Completá la oración`, gapify(it.s), [it.a, ...(it.alt || [])], it.u, explain),
+      ];
+    },
+  },
+  phraseTopic({
+    id: 'war', unit: 5, title: 'The language of war', kind: 'vocab', ask: '¿Qué verbo completa la oración?',
+    items: [
+      { p: 'besiege', es: 'asediar, sitiar (surround)', ex: 'The army\'s plan was to ___ the city: surround it and wait for it to surrender.', x: ['invade', 'subdue'] },
+      { p: 'drum up', es: 'movilizar, conseguir apoyo (create support)', ex: 'The campaign tried to ___ support for the new law.', x: ['rally', 'pledge'] },
+      { p: 'invade', es: 'invadir (occupy)', ex: 'The dictator sent his troops across the border to ___ the neighbouring country.', x: ['besiege', 'subdue', 'rout'] },
+      { p: 'pledge', es: 'prometer, comprometerse (make a formal promise)', ex: 'To win votes, the government decided to ___ to reduce taxes within a year.' },
+      { p: 'rally', es: 'reagrupar(se), unir fuerzas (reassemble)', ex: 'After the retreat, the general managed to ___ his scattered troops and attack again.', x: ['subdue'] },
+      { p: 'rout', es: 'derrotar por completo (defeat completely)', ex: 'Their army was strong enough to ___ the enemy in a single battle.', x: ['subdue', 'besiege', 'invade'] },
+      { p: 'subdue', es: 'someter (bring under control)', ex: 'It took four police officers to ___ the violent attacker.', x: ['rout'] },
+      { p: 'wage', es: 'librar una guerra o campaña (take part in)', ex: 'The two countries continued to ___ war for ten years.' },
+    ],
+  }),
+  {
+    id: 'qualities', unit: 5, title: 'Qualities (nouns and adjectives)', kind: 'vocab',
+    items: [
+      { n: 'vengefulness', adj: 'vengeful', es: 'sed de venganza' },
+      { n: 'ruthlessness', adj: 'ruthless', es: 'crueldad, falta de piedad' },
+      { n: 'forward planning', adj: 'forward-thinking', es: 'planificación anticipada' },
+      { n: 'self-belief', adj: 'self-confident', es: 'confianza en uno mismo', nalt: ['self-confidence'] },
+      { n: 'bravery', adj: 'brave', es: 'valentía' },
+      { n: 'single-mindedness', adj: 'single-minded', es: 'determinación' },
+      { n: 'patience', adj: 'patient', es: 'paciencia' },
+      { n: 'humanity', adj: 'humane', es: 'humanidad' },
+      { n: 'passion', adj: 'passionate', es: 'pasión' },
+      { n: 'charisma', adj: 'charismatic', es: 'carisma' },
+      { n: 'ambition', adj: 'ambitious', es: 'ambición' },
+    ],
+    cards: t => t.items.map(i => ({ front: i.n, def: `${i.es}<br>Adjetivo: <b>${i.adj}</b>` })),
+    gens: (t, it) => {
+      const explain = `<b>${it.n}</b> (${it.es}) → adjetivo: <b>${it.adj}</b>`;
+      return [
+        () => typed(`Escribí el <b>adjetivo</b>`, `${it.n} → <span class="gap"></span>`, [it.adj], it.es, explain),
+        () => typed(`Escribí el <b>sustantivo</b> (la cualidad)`, `${it.adj} → <span class="gap"></span>`, [it.n, ...(it.nalt || [])], it.es, explain),
+        () => mc(`¿Qué cualidad es?`, it.es, it.n, distract(t.items.map(i => i.n), [it.n], 3), explain),
+        () => mc(`¿Cuál es el adjetivo de <b>${it.n}</b>?`, ``, it.adj, distract(t.items.map(i => i.adj), [it.adj], 3), explain),
+      ];
+    },
+    match: t => t.items.map(i => [i.n, i.adj]),
+  },
+  phraseTopic({
+    id: 'feelings', unit: 5, title: 'Feelings (nouns)', kind: 'vocab', ask: '¿Qué sustantivo completa la oración?',
+    items: [
+      { p: 'infatuation', es: 'encaprichamiento, enamoramiento pasajero', ex: 'His ___ with the actress lasted only a few weeks.', prep: 'with', ps: 'his infatuation ___ the actress', x: ['crush'] },
+      { p: 'loyalty', es: 'lealtad', ex: 'The dog showed great ___ to its owner.', prep: 'to', ps: 'loyalty ___ its owner', alt: ['devotion'], x: ['devotion'] },
+      { p: 'affection', es: 'cariño, afecto', ex: 'She has a lot of ___ for her grandparents.', prep: 'for', ps: 'affection ___ her grandparents', x: ['devotion', 'loyalty'] },
+      { p: 'euphoria', es: 'euforia', ex: 'There was ___ in the streets after the victory.', x: ['mania'] },
+      { p: 'distress', es: 'angustia, sufrimiento', ex: 'The injured animal was clearly in ___.', prep: 'in', ps: 'an animal ___ distress' },
+      { p: 'mania', es: 'manía, obsesión', ex: 'There was a ___ for collecting stickers at my school.', prep: 'for', ps: 'a mania ___ collecting stickers' },
+      { p: 'devotion', es: 'devoción, entrega', ex: 'His ___ to his family was admirable.', prep: 'to', ps: 'his devotion ___ his family', alt: ['loyalty'], x: ['loyalty'] },
+      { p: 'crush', es: 'enamoramiento platónico, flechazo', ex: 'When I was twelve, I had a ___ on my teacher.', prep: 'on', ps: 'have a crush ___ my teacher', x: ['infatuation'] },
+    ],
+    extra: (t, it) => it.prep
+      ? [() => mc(`Elegí la preposición`, gapify(it.ps), it.prep, distract(['with', 'to', 'for', 'in', 'on', 'at', 'of'], [it.prep], 3), `<b>${fill(it.ps, it.prep)}</b> — ${it.es}`)]
+      : [],
+  }),
+  phraseTopic({
+    id: 'relationships', unit: 5, title: 'Relationships (idioms)', kind: 'vocab',
+    items: [
+      { p: 'have someone to lean on', es: 'tener a alguien en quien apoyarse o confiar', ex: 'After the accident, it was important to ___.' },
+      { p: 'have a soft spot for', es: 'tener debilidad por alguien o algo', ex: 'My grandmother has always ___ my little brother.', f: 'had a soft spot for' },
+      { p: 'wrap someone round your little finger', es: 'tener a alguien en la palma de la mano (hace lo que querés)', ex: 'Her dad can never say no to her: she can ___.', f: 'wrap him round her little finger', alt: ['wrap him around her little finger'] },
+      { p: 'live in each other\'s pockets', es: 'estar siempre juntos, muy pegados', ex: 'Those two ___ – they do everything together.', x: ['get on like a house on fire'] },
+      { p: 'get on each other\'s nerves', es: 'sacarse de quicio mutuamente', ex: 'After a week in a small tent, we started to ___.' },
+      { p: 'drive a wedge between', es: 'crear discordia, distanciar a dos personas', ex: 'The argument about money ___ the two brothers.', f: 'drove a wedge between' },
+      { p: 'get on like a house on fire', es: 'llevarse de maravilla', ex: 'I thought they wouldn\'t like each other, but they ___.', f: 'got on like a house on fire', x: ['live in each other\'s pockets'] },
+      { p: 'be at someone\'s beck and call', es: 'estar a entera disposición de alguien', ex: 'He expects his assistant to ___ 24 hours a day.', f: 'be at his beck and call' },
+    ],
+  }),
+
+  /* ---------------- TRANSFORMACIONES (Cambridge Part 4: key word transformation) ---------------- */
+  {
+    id: 'transform', unit: 0, title: 'Key word transformations: narrative tenses, would e if', kind: 'grammar',
+    min: 2, max: 5,
+    items: [
+      { s: 'The gunman left. Then the police arrived at the scene.', key: 'ALREADY', pre: 'By the time the police arrived at the scene, the gunman', post: '.', a: ['had already left'], rule: 'Past perfect simple: acción anterior a otra acción pasada.' },
+      { s: 'People were drinking in the bar. Suddenly, the gun went off.', key: 'WERE', pre: 'The people in the bar', post: 'the gun went off.', a: ['were drinking when'], rule: 'Past continuous: acción en progreso interrumpida por otra más corta (past simple).' },
+      { s: 'I started looking for my keys. An hour later, my friend called.', key: 'BEEN', pre: 'I', post: 'my keys for an hour when my friend called.', a: ['had been looking for'], rule: 'Past perfect continuous: actividad en curso que lleva a un evento pasado.' },
+      { s: 'I realised that my keys were still at work.', key: 'LEFT', pre: 'I was walking home when I realised I', post: 'at work.', a: ['had left my keys'], rule: 'Past perfect simple: dejar las llaves fue anterior a darse cuenta.' },
+      { s: 'Her plan was to find him, however long it took.', key: 'GOING', pre: 'She', post: 'him, however long it took.', a: ['was going to find'], rule: 'was / were going to: planes e intenciones en el pasado.' },
+      { s: 'He was on the point of leaving the bar when he saw her.', key: 'ABOUT', pre: 'He', post: 'the bar when he saw her.', a: ['was about to leave'], rule: 'was / were about to: futuro muy inmediato o evento interrumpido.' },
+      { s: 'The train was scheduled to leave at 6.15.', key: 'DUE', pre: 'The train', post: 'at 6.15.', a: ['was due to leave'], rule: 'be due to: algo programado.' },
+      { s: 'I was sure she was going to arrive any minute, so I waited.', key: 'BOUND', pre: 'I waited, as she', post: 'any minute.', a: ['was bound to arrive'], rule: 'be bound to: algo que seguramente iba a pasar.' },
+      { s: 'They had arranged to meet in town later that day.', key: 'MEETING', pre: 'They had decided that they', post: 'in town later that day.', a: ['were meeting'], rule: 'was / were + -ing: arreglos ya acordados.' },
+      { s: 'Her departure for good was only a few days away.', key: 'BE', pre: 'Within a few days she', post: 'for good.', a: ['would be leaving'], rule: 'would be + -ing: evento en progreso en un momento futuro, visto desde el pasado.' },
+      { s: 'I expected to find the killer before the end of the following week.', key: 'HAVE', pre: 'By the following week I', post: 'the killer.', a: ['would have found'], rule: 'would have + past participle: evento que estaría completado en el futuro.' },
+      { s: 'My grandmother used to make lemonade for us every summer.', key: 'WOULD', pre: 'Every summer, my grandmother', post: 'lemonade for us.', a: ['would make'], rule: 'would + infinitivo: acción repetida en el pasado (alternativa a used to).' },
+      { s: 'In the past they lived in New York, but they don\'t any more.', key: 'USED', pre: 'They', post: 'in New York.', a: ['used to live'], rule: 'Estado pasado: solo used to (✗ They would live in New York).' },
+      { s: 'The suspect refused to cooperate with the police.', key: 'WOULD', pre: 'The suspect', post: 'with the police.', a: ['would not cooperate'], rule: 'would not: negativa en una ocasión pasada.' },
+      { s: 'My car refused to start this morning.', key: 'START', pre: 'My car', post: 'this morning.', a: ['would not start'], rule: 'would not: también con objetos que "se niegan" a funcionar.' },
+      { s: '“I will find her killer,” he swore.', key: 'WOULD', pre: 'He swore', post: 'her killer.', a: ['he would find'], rule: 'Reported speech: would es el pasado de will. "that" es opcional.' },
+      { s: 'I\'m not an actor, but I love the idea of playing a detective.', key: 'WERE', pre: 'If I', post: 'love to play a detective.', a: ['were an actor I would'], rule: 'Segundo condicional: if + past (were), would + infinitivo.' },
+      { s: 'I wish I had more time!', key: 'ONLY', pre: 'If', post: 'more time!', a: ['only I had'], rule: 'If only = I wish.' },
+      { s: 'I regret not listening to her advice.', key: 'ONLY', pre: 'If', post: 'to her advice!', a: ['only I had listened'], rule: 'If only + past perfect: lamento sobre el pasado.' },
+      { s: 'You will pass, but on one condition: that you study.', key: 'ONLY', pre: 'You will pass', post: 'study.', a: ['only if you'], rule: 'only if: la única condición.' },
+      { s: 'We\'ll go for a walk, and rain won\'t stop us.', key: 'EVEN', pre: 'We\'ll go for a walk', post: 'rains.', a: ['even if it'], rule: 'even if: el resultado no cambia.' },
+      { s: 'He behaves like the owner of the place, but he isn\'t.', key: 'AS', pre: 'He behaves', post: 'the place.', a: ['as if he owned', 'as though he owned'], rule: 'as if / as though + past: como si.' },
+      { s: 'Try to arrive early. Call me in case you can\'t.', key: 'NOT', pre: 'Try to arrive early;', post: ', call me.', a: ['if not'], rule: 'if not: si no, de lo contrario.' },
+    ],
+    cards: t => t.items.map(i => ({ front: `${esc(i.s)}<br><span class="key">${i.key}</span>`, def: `${esc(i.pre)} <b>${esc(i.a[0])}</b> ${esc(i.post)}`, ex: esc(i.rule) })),
+    gens: (t, it) => [() => transform(t, it)],
+  },
+];
+
+const UNITS = [
+  { n: 2, title: 'Unit 2', sub: 'Behaviour, reactions, narrative tenses, would, crime and justice' },
+  { n: 5, title: 'Unit 5', sub: 'Compound adjectives, heart and head, if, war, qualities, feelings, relationships' },
+  { n: 0, title: 'Desafío', sub: 'Reescribí oraciones sin cambiar el significado' },
+];
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const uniq = a => [...new Set(a)];
+const distract = (pool, exclude, n) => shuffle(uniq(pool).filter(x => !exclude.includes(x))).slice(0, n);
+const gapify = s => esc(s).replace(/___/g, '<span class="gap"></span>');
+const norm = s => String(s).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+function fill(s, a, bold) {
+  const parts = a.split(' / ');
+  let out = s;
+  parts.forEach(p => { out = out.replace('___', bold ? `<b>${p}</b>` : p); });
+  return out;
+}
+function exFill(i) {
+  // completa el ejemplo con la forma conjugada (f) si el ítem la tiene
+  return esc(i.ex).replace('___', `<b>${esc(i.f || i.p)}</b>`);
+}
+const mc = (prompt, big, answer, wrong, explain) => ({ type: 'mc', prompt, big, answer, options: shuffle([answer, ...wrong]), explain });
+const typed = (prompt, big, answers, hint, explain) => ({ type: 'type', prompt, big, answers, hint, explain });
+const transform = (t, it) => ({
+  type: 'type', flex: true,
+  prompt: `Completá la segunda oración para que signifique lo mismo que la primera, usando la palabra clave sin modificarla.`,
+  big: esc(it.s),
+  cam: { key: it.key, pre: it.pre, post: it.post, min: t.min, max: t.max },
+  answers: it.a, hint: `Entre ${t.min} y ${t.max} palabras, incluida la clave. Las contracciones cuentan como dos.`,
+  explain: `<div><b>Formas válidas</b>:</div>
+    <ul class="forms">${it.a.map(a => `<li>${esc(it.pre)} <b>${esc(a)}</b> ${esc(it.post)}</li>`).join('')}</ul>
+    <div>${esc(it.rule)}</div>`,
+});
+const modelAnswer = q => q.cam ? `${q.cam.pre} ${q.answers[0]} ${q.cam.post}` : `${q.stem ? q.stem + ' ' : ''}${q.answers[0]}`;
+
+/* Conteo de palabras al estilo Cambridge: contracciones = dos palabras, posesivos y guiones = una */
+const tokens = s => {
+  let x = String(s).toLowerCase().replace(/’/g, "'");
+  CONTR.forEach(([r, t]) => { x = x.replace(r, t); });
+  x = x.replace(/'d\b/g, ' d').replace(/'s\b/g, '');
+  return x.replace(/[^a-z0-9'\-\s]/g, ' ').split(/\s+/).filter(Boolean);
+};
+const wordCount = s => tokens(s).length;
+const hasKey = (s, key) => variants(String(s).toLowerCase().replace(/’/g, "'")).some(v => tokens(v).includes(key.toLowerCase()));
+/* Corrector flexible para transformaciones: contracciones, if/whether, "that" opcional, 'd = had/would, 's = is/has */
+const CONTR = [[/won't/g, 'will not'], [/can't/g, 'cannot'], [/n't\b/g, ' not'], [/'ll\b/g, ' will'], [/'re\b/g, ' are'], [/'ve\b/g, ' have'], [/'m\b/g, ' am']];
+function canon(s) {
+  let x = String(s).toLowerCase().replace(/’/g, "'");
+  CONTR.forEach(([r, t]) => { x = x.replace(r, t); });
+  x = norm(x).replace(/\bwhether\b/g, 'if').replace(/\bthat\b/g, ' ').replace(/\s+/g, ' ').trim();
+  return x;
+}
+function variants(s) {
+  let out = [s];
+  [["'d", [' had', ' would']], ["'s", [' is', ' has']]].forEach(([c, reps]) => {
+    if (!s.includes(c)) return;
+    out = out.concat(out.flatMap(v => reps.map(r => v.split(c).join(r))));
+  });
+  return out;
+}
+const matchFlex = (input, answers) => {
+  const targets = answers.map(canon);
+  return variants(String(input).toLowerCase().replace(/’/g, "'")).some(v => targets.includes(canon(v)));
+};
+
+const topicById = id => TOPICS.find(t => t.id === id);
+const itemKey = (t, idx) => `${t.id}:${idx}`;
+
+/* =========================================================
+   ESTADO PERSISTENTE
+   ========================================================= */
+const KEY = 'part3-drills-v1';
+const defaults = () => ({ xp: 0, streak: 0, lastDay: null, topics: {}, missed: {} });
+let state = defaults();
+try { const raw = localStorage.getItem(KEY); if (raw) state = Object.assign(defaults(), JSON.parse(raw)); } catch (e) { /* sin storage: jugamos en memoria */ }
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ignorar */ } };
+
+const tstat = id => state.topics[id] || (state.topics[id] = { attempts: 0, correct: 0 });
+const mastery = t => { const s = tstat(t.id); return s.attempts ? Math.round(100 * Math.min(1, s.correct / Math.max(s.attempts, t.items.length))) : 0; };
+const missedCount = () => Object.keys(state.missed).length;
+const today = () => new Date().toISOString().slice(0, 10);
+
+function recordAnswer(topicId, keys, correct) {
+  const s = tstat(topicId);
+  s.attempts++; if (correct) s.correct++;
+  keys.forEach(k => {
+    if (correct) { if (state.missed[k]) { state.missed[k]--; if (state.missed[k] <= 0) delete state.missed[k]; } }
+    else state.missed[k] = (state.missed[k] || 0) + 1;
+  });
+  if (correct) state.xp += 10;
+  save();
+}
+function touchStreak() {
+  const d = today();
+  if (state.lastDay === d) return;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  state.streak = state.lastDay === y.toISOString().slice(0, 10) ? state.streak + 1 : 1;
+  state.lastDay = d; save();
+}
+
+/* =========================================================
+   ARMADO DE SESIONES
+   ========================================================= */
+function questionFor(t, idx) {
+  const it = t.items[idx];
+  const q = pick(t.gens(t, it))();
+  q.topic = t.id; q.keys = [itemKey(t, idx)];
+  return q;
+}
+function matchQuestion(t) {
+  const pairs = shuffle(t.match(t).map((p, i) => ({ l: p[0], r: p[1], k: itemKey(t, i) }))).slice(0, 5);
+  return { type: 'match', topic: t.id, prompt: 'Uní cada par', pairs, keys: pairs.map(p => p.k) };
+}
+function buildSession(mode, topicId) {
+  let pool = [];
+  if (mode === 'topic') {
+    const t = topicById(topicId);
+    pool = t.items.map((_, i) => [t, i]);
+  } else if (mode === 'mixed') {
+    TOPICS.forEach(t => t.items.forEach((_, i) => pool.push([t, i])));
+  } else if (mode === 'missed') {
+    Object.keys(state.missed).forEach(k => { const [id, i] = k.split(':'); const t = topicById(id); if (t && t.items[+i]) pool.push([t, +i]); });
+  }
+  const sel = shuffle(pool).slice(0, 10);
+  const qs = sel.map(([t, i]) => questionFor(t, i));
+  const matchable = mode === 'topic' ? topicById(topicId) : pick(TOPICS.filter(t => t.match));
+  if (matchable && matchable.match && qs.length >= 4 && mode !== 'missed') {
+    qs.splice(Math.floor(Math.random() * (qs.length - 1)) + 1, 0, matchQuestion(matchable));
+  }
+  return qs;
+}
+
+/* =========================================================
+   UI
+   ========================================================= */
+const app = document.getElementById('app');
+let view = { screen: 'home' };
+let session = null;
+
+function toast(msg) { const el = document.getElementById('toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('show'), 1600); }
+function go(next) { view = next; render(); window.scrollTo({ top: 0 }); }
+function render() {
+  if (view.screen === 'home') renderHome();
+  else if (view.screen === 'learn') renderLearn();
+  else if (view.screen === 'play') renderPlay();
+  else if (view.screen === 'result') renderResult();
+}
+
+/* ---------- Home ---------- */
+function renderHome() {
+  const avg = Math.round(TOPICS.reduce((a, t) => a + mastery(t), 0) / TOPICS.length);
+  const miss = missedCount();
+  app.innerHTML = `
+    <header class="top">
+      <div class="brand">
+        <h1>Part 3 <span>Drills</span></h1>
+        <p>Practicá el vocabulario y la gramática de Unit 2 y Unit 5. Aprendé con tarjetas, después jugá.</p>
+      </div>
+      <button class="btn ghost sm" data-act="reset" title="Borra XP, racha y errores guardados">Reiniciar progreso</button>
+    </header>
+    <section class="stats">
+      <div class="stat"><div class="eyebrow">XP</div><div class="v">${state.xp}</div></div>
+      <div class="stat"><div class="eyebrow">Racha diaria</div><div class="v">${state.streak}<small>${state.streak === 1 ? 'día' : 'días'}</small></div></div>
+      <div class="stat"><div class="eyebrow">Dominio global</div><div class="v">${avg}<small>%</small></div></div>
+      <div class="stat"><div class="eyebrow">Errores por repasar</div><div class="v">${miss}</div></div>
+    </section>
+    <div class="actions">
+      <button class="btn primary" data-act="mixed">Práctica mixta · 10 preguntas</button>
+      <button class="btn mark" data-act="missed" ${miss ? '' : 'disabled'}>Repasar errores${miss ? ` (${miss})` : ''}</button>
+    </div>
+    ${UNITS.map(u => `
+      <section class="unit">
+        <div class="unit-head"><h2>${u.title}</h2><span class="muted">${u.sub}</span></div>
+        <div class="grid">
+          ${TOPICS.filter(t => t.unit === u.n).map(t => {
+            const m = mastery(t), s = tstat(t.id);
+            return `
+            <article class="topic ${t.kind}">
+              <span class="tag">${t.kind === 'grammar' ? 'Gramática' : 'Vocabulario'}</span>
+              <h3>${t.title}</h3>
+              <div class="meta"><span>${t.items.length} ítems</span><span class="num">${m}% dominio · ${s.correct}/${s.attempts}</span></div>
+              <div class="bar"><i style="width:${m}%"></i></div>
+              <div class="row">
+                <button class="btn sm" data-act="learn" data-id="${t.id}">Aprender</button>
+                <button class="btn sm primary" data-act="play" data-id="${t.id}">Practicar</button>
+              </div>
+            </article>`;
+          }).join('')}
+        </div>
+      </section>`).join('')}
+    <p class="muted" style="font-size:14px">Cada respuesta correcta suma 10 XP. Una sesión perfecta suma 20 XP extra. Los errores quedan guardados para que los repases hasta que salgan bien.</p>
+  `;
+  app.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+    const act = b.dataset.act, id = b.dataset.id;
+    if (act === 'learn') go({ screen: 'learn', topic: id, i: 0, flipped: false });
+    if (act === 'play') startSession('topic', id);
+    if (act === 'mixed') startSession('mixed');
+    if (act === 'missed') startSession('missed');
+    if (act === 'reset') { state = defaults(); save(); render(); toast('Progreso reiniciado'); }
+  }));
+}
+
+/* ---------- Learn (flashcards) ---------- */
+function renderLearn() {
+  const t = topicById(view.topic);
+  const cards = t.cards(t);
+  const c = cards[view.i];
+  app.innerHTML = `
+    <div class="session">
+      <div class="session-top">
+        <button class="btn ghost sm" data-act="home">← Inicio</button>
+        <div class="progress"><div class="eyebrow">Aprender · ${esc(t.title)}</div></div>
+        <span class="count">${view.i + 1} / ${cards.length}</span>
+      </div>
+      <div class="flash ${view.flipped ? 'flipped' : ''}" id="flash" tabindex="0" role="button" aria-label="Tarjeta, tocá para dar vuelta">
+        <div class="inner">
+          <div class="face front"><div class="eyebrow">Frente</div><div class="term">${c.front}</div><div class="muted" style="font-size:14px">Tocá para ver el significado</div></div>
+          <div class="face back"><div class="eyebrow">Dorso</div><div class="def">${c.def}</div>${c.ex ? `<div class="ex">${c.ex}</div>` : ''}</div>
+        </div>
+      </div>
+      <div class="flash-nav">
+        <button class="btn" data-act="prev" ${view.i === 0 ? 'disabled' : ''}>← Anterior</button>
+        <button class="btn primary" data-act="practice">Practicar este tema</button>
+        <button class="btn" data-act="next" ${view.i === cards.length - 1 ? 'disabled' : ''}>Siguiente →</button>
+      </div>
+      <p class="muted" style="font-size:14px;text-align:center">Teclas: espacio da vuelta, flechas cambian de tarjeta.</p>
+    </div>`;
+  const flash = document.getElementById('flash');
+  flash.addEventListener('click', () => { view.flipped = !view.flipped; flash.classList.toggle('flipped', view.flipped); });
+  app.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+    const act = b.dataset.act;
+    if (act === 'home') go({ screen: 'home' });
+    if (act === 'prev') go({ ...view, i: view.i - 1, flipped: false });
+    if (act === 'next') go({ ...view, i: view.i + 1, flipped: false });
+    if (act === 'practice') startSession('topic', t.id);
+  }));
+}
+
+/* ---------- Play ---------- */
+function startSession(mode, topicId) {
+  const qs = buildSession(mode, topicId);
+  if (!qs.length) { toast('No hay errores para repasar'); return; }
+  session = { mode, topicId, qs, i: 0, correct: 0, streak: 0, results: [] };
+  go({ screen: 'play' });
+}
+function renderPlay() {
+  const q = session.qs[session.i];
+  const t = topicById(q.topic);
+  const label = session.mode === 'mixed' ? 'Práctica mixta' : session.mode === 'missed' ? 'Repaso de errores' : t.title;
+  const pct = Math.round(100 * session.i / session.qs.length);
+  app.innerHTML = `
+    <div class="session">
+      <div class="session-top">
+        <button class="btn ghost sm" data-act="quit" title="Volver al inicio">✕</button>
+        <div class="progress"><div class="eyebrow">${esc(label)}${session.mode !== 'topic' ? ` · ${esc(t.title)}` : ''}</div><div class="bar" style="margin-top:6px"><i style="width:${pct}%"></i></div></div>
+        <span class="count">${session.i + 1}/${session.qs.length}${session.streak >= 3 ? ` · 🔥${session.streak}` : ''}</span>
+      </div>
+      <div class="card" id="card"></div>
+    </div>`;
+  app.querySelector('[data-act="quit"]').addEventListener('click', () => go({ screen: 'home' }));
+  const card = document.getElementById('card');
+  if (q.type === 'mc') renderMC(card, q);
+  else if (q.type === 'type') renderTyped(card, q);
+  else renderMatch(card, q);
+}
+
+function feedbackHTML(ok, q, extra) {
+  return `<div class="feedback ${ok ? 'good' : 'bad'}">
+    <div class="title">${ok ? pick(['¡Bien!', 'Buenísimo', 'Correcto', 'Fantástico']) : 'Casi'}</div>
+    ${extra ? `<div>${extra}</div>` : ''}
+    ${q.explain ? `<div>${q.explain}</div>` : ''}
+    <button class="btn primary next" data-act="next">${session.i + 1 < session.qs.length ? 'Siguiente →' : 'Ver resultado'}</button>
+  </div>`;
+}
+function finishQuestion(card, q, ok, extra) {
+  session.results.push({ q, ok });
+  if (ok) { session.correct++; session.streak++; } else session.streak = 0;
+  recordAnswer(q.topic, q.keys, ok);
+  card.insertAdjacentHTML('beforeend', feedbackHTML(ok, q, extra));
+  const nb = card.querySelector('[data-act="next"]');
+  nb.focus();
+  nb.addEventListener('click', nextQuestion);
+}
+function nextQuestion() {
+  session.i++;
+  if (session.i >= session.qs.length) { touchStreak(); if (session.correct === session.qs.length) { state.xp += 20; save(); } go({ screen: 'result' }); }
+  else go({ screen: 'play' });
+}
+
+function renderMC(card, q) {
+  card.innerHTML = `
+    <div class="prompt">${q.prompt}</div>
+    ${q.big ? `<div class="big">${q.big}</div>` : ''}
+    <div class="options">${q.options.map((o, i) => `<button class="opt" data-i="${i}"><span class="k">${i + 1}</span><span>${esc(o)}</span></button>`).join('')}</div>`;
+  const btns = [...card.querySelectorAll('.opt')];
+  const answer = idx => {
+    if (card.dataset.done) return;
+    card.dataset.done = '1';
+    const chosen = q.options[idx];
+    const ok = chosen === q.answer;
+    btns.forEach((b, i) => { b.disabled = true; if (q.options[i] === q.answer) b.classList.add('good'); else if (i === idx) b.classList.add('bad'); });
+    finishQuestion(card, q, ok, ok ? '' : `La respuesta era: <b>${esc(q.answer)}</b>`);
+  };
+  btns.forEach(b => b.addEventListener('click', () => answer(+b.dataset.i)));
+  card._keys = e => { const n = +e.key; if (n >= 1 && n <= q.options.length && !card.dataset.done) answer(n - 1); };
+}
+
+function renderTyped(card, q) {
+  const cam = q.cam;
+  const formHTML = cam
+    ? `<div class="keyword"><span class="eyebrow">Palabra clave</span><span class="key">${esc(cam.key)}</span></div>
+       <form class="typed cam" autocomplete="off">
+         <span class="pre">${esc(cam.pre)}</span><input type="text" id="ans" placeholder="…" autocapitalize="off" spellcheck="false" aria-label="Palabras que faltan"><span class="post">${esc(cam.post)}</span>
+         <button class="btn primary" type="submit">Comprobar</button>
+       </form>`
+    : `<form class="typed ${q.stem ? 'with-stem' : ''}" autocomplete="off">${q.stem ? `<span class="stem">${esc(q.stem)}</span>` : ''}<input type="text" id="ans" placeholder="${q.stem ? 'continuá la oración…' : 'Escribí acá…'}" autocapitalize="off" spellcheck="false"><button class="btn primary" type="submit">Comprobar</button></form>`;
+  card.innerHTML = `
+    <div class="prompt">${q.prompt}</div>
+    ${q.big ? `<div class="big">${q.big}</div>` : ''}
+    ${formHTML}
+    <div class="hint" id="hint">${q.hint ? `${cam ? '' : 'Pista: '}${esc(q.hint)}` : ''}</div>
+    <div class="helper"><button class="btn ghost sm" type="button" data-act="letters">Mostrar letras</button><button class="btn ghost sm" type="button" data-act="giveup">No sé</button></div>`;
+  const input = card.querySelector('#ans'); input.focus();
+  const form = card.querySelector('form');
+  const hint = card.querySelector('#hint');
+  const warn = msg => { hint.textContent = msg; hint.classList.add('warn'); input.focus(); };
+  const done = ok => {
+    if (card.dataset.done) return;
+    card.dataset.done = '1';
+    input.disabled = true; form.querySelector('button').disabled = true;
+    card.querySelectorAll('.helper button').forEach(b => b.disabled = true);
+    finishQuestion(card, q, ok, ok || q.flex ? '' : `La respuesta era: <b>${esc(modelAnswer(q))}</b>`);
+  };
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const raw = input.value.trim(); if (!norm(raw)) return;
+    if (cam) {
+      // Reglas del examen: la clave tiene que estar tal cual, y el conteo de palabras dentro del rango
+      if (!hasKey(raw, cam.key)) return warn(`Tenés que usar la palabra clave ${cam.key} sin modificarla.`);
+      const n = wordCount(raw);
+      if (n < cam.min || n > cam.max) return warn(`Usaste ${n} ${n === 1 ? 'palabra' : 'palabras'}. Tienen que ser entre ${cam.min} y ${cam.max}, y las contracciones cuentan como dos.`);
+    }
+    done(q.flex ? matchFlex(raw, q.answers) : q.answers.some(a => norm(a) === norm(raw)));
+  });
+  card.querySelector('[data-act="letters"]').addEventListener('click', () => {
+    const a = q.answers[0];
+    hint.classList.remove('warn');
+    hint.textContent = a.split(' ').map(w => w[0] + '·'.repeat(Math.max(0, w.length - 1))).join(' ');
+  });
+  card.querySelector('[data-act="giveup"]').addEventListener('click', () => done(false));
+}
+function renderMatch(card, q) {
+  const lefts = shuffle(q.pairs), rights = shuffle(q.pairs);
+  card.innerHTML = `
+    <div class="prompt">${q.prompt} · tocá uno de la izquierda y después su par</div>
+    <div class="match">
+      <div class="col">${lefts.map((p, i) => `<button class="tile" data-side="l" data-i="${i}">${esc(p.l)}</button>`).join('')}</div>
+      <div class="col">${rights.map((p, i) => `<button class="tile" data-side="r" data-i="${i}">${esc(p.r)}</button>`).join('')}</div>
+    </div>
+    <div class="match-foot"><span class="muted num" id="mistakes">0 errores</span></div>`;
+  let sel = null, mistakes = 0, matched = 0; const missedKeys = new Set();
+  const tiles = [...card.querySelectorAll('.tile')];
+  tiles.forEach(tile => tile.addEventListener('click', () => {
+    if (tile.classList.contains('done')) return;
+    const side = tile.dataset.side, i = +tile.dataset.i;
+    if (side === 'l') { tiles.forEach(x => x.classList.remove('sel')); tile.classList.add('sel'); sel = i; return; }
+    if (sel === null) { toast('Primero elegí uno de la izquierda'); return; }
+    const L = lefts[sel], R = rights[i];
+    if (L.r === R.r) {
+      tile.classList.add('done'); tile.disabled = true;
+      const lt = tiles.find(x => x.dataset.side === 'l' && +x.dataset.i === sel); lt.classList.remove('sel'); lt.classList.add('done'); lt.disabled = true;
+      sel = null; matched++;
+      if (matched === q.pairs.length) {
+        const ok = mistakes === 0;
+        session.results.push({ q, ok });
+        if (ok) { session.correct++; session.streak++; } else session.streak = 0;
+        const s = tstat(q.topic); s.attempts++; if (ok) s.correct++;
+        q.pairs.forEach(p => { if (missedKeys.has(p.k)) state.missed[p.k] = (state.missed[p.k] || 0) + 1; else if (state.missed[p.k]) { state.missed[p.k]--; if (state.missed[p.k] <= 0) delete state.missed[p.k]; } });
+        if (ok) state.xp += 10; save();
+        card.insertAdjacentHTML('beforeend', feedbackHTML(ok, q, ok ? 'Todos los pares sin errores.' : `Terminaste con ${mistakes} ${mistakes === 1 ? 'error' : 'errores'}. Los pares fallados quedan para repasar.`));
+        const nb = card.querySelector('[data-act="next"]'); nb.focus(); nb.addEventListener('click', nextQuestion);
+      }
+    } else {
+      mistakes++; missedKeys.add(L.k);
+      document.getElementById('mistakes').textContent = `${mistakes} ${mistakes === 1 ? 'error' : 'errores'}`;
+      tile.classList.add('shake'); setTimeout(() => tile.classList.remove('shake'), 350);
+    }
+  }));
+}
+
+/* ---------- Result ---------- */
+function renderResult() {
+  const n = session.qs.length, c = session.correct;
+  const perfect = c === n;
+  const missed = session.results.filter(r => !r.ok);
+  const xpGain = c * 10 + (perfect ? 20 : 0);
+  app.innerHTML = `
+    <div class="session result">
+      <div class="eyebrow">Sesión terminada</div>
+      <h2>${perfect ? '¡Sesión perfecta!' : c >= n * 0.7 ? 'Muy bien' : 'A seguir practicando'}</h2>
+      <div class="score">${c}<small> / ${n}</small></div>
+      <div class="muted">+${xpGain} XP · racha diaria: ${state.streak} ${state.streak === 1 ? 'día' : 'días'}</div>
+      ${missed.length ? `<div><div class="eyebrow" style="text-align:left;margin-bottom:6px">Para repasar</div><ul class="missed">${missed.map(r => `<li>${r.q.type === 'match' ? 'Matching: ' + esc(topicById(r.q.topic).title) : `${r.q.prompt}${r.q.big ? ' — ' + r.q.big : ''} → <b>${esc(r.q.type === 'mc' ? r.q.answer : modelAnswer(r.q))}</b>`}</li>`).join('')}</ul></div>` : ''}
+      <div class="row">
+        <button class="btn primary" data-act="again">Otra vez</button>
+        <button class="btn mark" data-act="missed" ${missedCount() ? '' : 'disabled'}>Repasar errores (${missedCount()})</button>
+        <button class="btn" data-act="home">Inicio</button>
+      </div>
+    </div>`;
+  app.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+    const act = b.dataset.act;
+    if (act === 'again') startSession(session.mode, session.topicId);
+    if (act === 'missed') startSession('missed');
+    if (act === 'home') go({ screen: 'home' });
+  }));
+}
+
+/* ---------- Teclado ---------- */
+document.addEventListener('keydown', e => {
+  if (view.screen === 'learn') {
+    if (e.key === ' ') { e.preventDefault(); document.getElementById('flash').click(); }
+    if (e.key === 'ArrowRight' && view.i < topicById(view.topic).cards(topicById(view.topic)).length - 1) go({ ...view, i: view.i + 1, flipped: false });
+    if (e.key === 'ArrowLeft' && view.i > 0) go({ ...view, i: view.i - 1, flipped: false });
+  }
+  if (view.screen === 'play') {
+    const card = document.getElementById('card');
+    if (e.target.tagName === 'INPUT') return;
+    if (card && card._keys) card._keys(e);
+    if (e.key === 'Enter' && card && card.dataset.done) { const nb = card.querySelector('[data-act="next"]'); if (nb && document.activeElement !== nb) nb.click(); }
+  }
+});
+
+render();
+</script>
+</body>
+</html>

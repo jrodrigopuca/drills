@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drills</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=Atkinson+Hyperlegible:wght@400;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+  :root {
+    --bg: #F2F4F8; --paper: #FFFFFF; --paper-2: #E9EDF4; --ink: #171C28; --ink-2: #5B6478; --line: #D9DEE8;
+    --accent: #2148C8; --mark: #FFD54A;
+    --display: "Bricolage Grotesque", "Avenir Next", "Helvetica Neue", Arial, sans-serif;
+    --body: "Atkinson Hyperlegible", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11141B; --paper: #1A1F2B; --paper-2: #232A39; --ink: #E9EDF5; --ink-2: #9AA4B8; --line: #2C3446; --accent: #8AA4FF; --mark: #E9C43A; color-scheme: dark; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.5;
+    background: var(--bg);
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 32px 32px;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  h1 { font-family: var(--display); font-size: 44px; font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin: 0; }
+  h1 span { color: var(--accent); }
+  p { color: var(--ink-2); margin: 6px 0 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; margin-top: 32px; }
+  a.part { display: grid; gap: 6px; background: var(--paper); border: 1.5px solid var(--line); border-radius: 14px; padding: 18px 20px; color: inherit; text-decoration: none; transition: background .15s ease, border-color .15s ease; }
+  a.part:hover { background: var(--paper-2); border-color: var(--ink-2); }
+  a.part:focus-visible { outline: 3px solid var(--mark); outline-offset: 2px; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); }
+  h2 { font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1.1; margin: 0; }
+  @media (max-width: 720px) { h1 { font-size: 34px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>English <span>Drills</span></h1>
+  <p>Juegos para practicar vocabulario y gramática. Elegí una parte.</p>
+  <div class="grid">
+    <a class="part" href="part-2/index.html">
+      <span class="eyebrow">Unit 9 · Unit 1</span>
+      <h2>Part 2</h2>
+      <p>Technology, reported speech, belonging, change, perfect aspect.</p>
+    </a>
+    <a class="part" href="part-3/index.html">
+      <span class="eyebrow">Unit 2 · Unit 5</span>
+      <h2>Part 3</h2>
+      <p>Behaviour, narrative tenses, would, crime and justice, if, feelings, relationships.</p>
+    </a>
+  </div>
+</main>
+</body>
+</html>
